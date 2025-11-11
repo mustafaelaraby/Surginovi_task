@@ -1,0 +1,5 @@
+clangd-config:
+  Directory: ./build
+IncludePath:
+  - D:/Env/vcpkg/installed/x64-mingw-static/include
+  - D:/Env/vcpkg/installed/x64-mingw-static/include/SDL2

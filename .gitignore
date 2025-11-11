@@ -1,0 +1,61 @@
+# Build directories and artifacts
+*build*
+out/
+*bin*
+obj/
+
+# # vcpkg-related files
+# vcpkg_installed/
+# vcpkg/
+# *.vcxproj
+# *.sln
+# *.filters
+# *.user
+# *.vcxproj.user
+
+# CMake-generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+*.cmake
+
+# # Visual Studio files
+# .vscode/
+# .vs/
+# *.suo
+# *.sdf
+# *.opensdf
+# Debug/
+# Release/
+
+# Executables and libraries
+*.exe
+*.lib
+*.dll
+*.pdb
+*.ilk
+
+# Temporary files
+*.log
+*.tlog
+*.obj
+*.o
+*.a
+*.d
+*.swp
+*~
+
+# Editor and IDE temporary files
+*.bak
+*.tmp
+*.ncb
+*.aps
+
+# macOS-specific files
+.DS_Store
+
+# Other common ignores
+*.zip
+*.tar.gz
+*.tgz
