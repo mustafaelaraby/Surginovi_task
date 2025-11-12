@@ -1,0 +1,16 @@
+PROJECT_NAME           = "Surginovi Medical Imaging Tool"
+PROJECT_NUMBER         = 1.1.1
+OUTPUT_DIRECTORY       = docs
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HTML_OUTPUT            = html
+HTML_EXTRA_STYLESHEET  = doxygen-awesome.css
+USE_MDFILE_AS_MAINPAGE = README.md
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+UML_LOOK               = YES
+TEMPLATE_RELATIONS     = YES
+SOURCE_BROWSER         = YES
+EXTRACT_ALL            = YES
