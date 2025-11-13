@@ -1,12 +1,11 @@
+// src/backend/core/Visualizer/Visualizer.h
 #ifndef VISUALIZER_H
 #define VISUALIZER_H
 
 #include <itkImage.h>
 #include <vtkSmartPointer.h>
 #include <vtkImageData.h>
-#include <vtkRenderer.h>
 #include <vtkRenderWindow.h>
-#include <vtkRenderWindowInteractor.h>
 #include <string>
 
 class Visualizer {
@@ -17,13 +16,8 @@ public:
     Visualizer(ImageType::Pointer image, MaskType::Pointer lungMask);
     ~Visualizer() = default;
 
-    /** @brief Generate 2D axial, coronal, sagittal views with lung windowing */
     void generate2DViews(const std::string& outputPrefix);
-
-    /** @brief Interactive 3D rendering */
     void generate3DRendering();
-
-    /** @brief Save 3D rendering as PNG (non-interactive) */
     void save3DRenderingToPNG(const std::string& filename);
 
     void setLungWindow(double minHU = -600, double maxHU = -100) {
@@ -37,10 +31,19 @@ private:
     double m_windowMin;
     double m_windowMax;
 
+    // FIXED: Unified robust middle slice extraction
+    void saveMiddleSlice(const std::string& filename, int fixedDimension);
+
+    // These now call saveMiddleSlice
     void saveAxialView(const std::string& filename);
     void saveCoronalView(const std::string& filename);
     void saveSagittalView(const std::string& filename);
-    void create3DSurface(vtkSmartPointer<vtkRenderWindow> renderWindow = nullptr);
+
+    void saveSliceWithWindowing(const std::string& filename,
+                                itk::Image<short, 2>::Pointer inputImage);
+
+    void create3DSurface(vtkSmartPointer<vtkRenderWindow> renderWindow,
+                         const std::string& saveFilename = "");
 
     vtkSmartPointer<vtkImageData> convertITKtoVTK(MaskType::Pointer itkImage);
 };

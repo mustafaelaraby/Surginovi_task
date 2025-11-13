@@ -6,7 +6,10 @@
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/build/vcpkg_installed/x64-windows/include/GLES2",
                 "${workspaceFolder}/build/vcpkg_installed/x64-windows/include",
-                "${workspaceFolder}/build/msvc-debug/vcpkg_installed/x64-windows/include"
+                "${workspaceFolder}/build/msvc-debug/vcpkg_installed/x64-windows/include",
+                "${workspaceFolder}/build/msvc-debug/vcpkg_installed/x64-windows/include/qt5/QtCore",
+                "${workspaceFolder}/build/msvc-debug/vcpkg_installed/x64-windows/include/vtk-9.3",
+                "${workspaceFolder}/build/msvc-debug/vcpkg_installed/x64-windows/include/qt5/QtGui"
             ],
             "defines": [
                 "_DEBUG",

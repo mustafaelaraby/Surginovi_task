@@ -3,6 +3,7 @@
     "fmt",
     "itk",
     "vtk",
-    "vtk-dicom"
+    "vtk-dicom",
+    "qt5"
   ]
 }
