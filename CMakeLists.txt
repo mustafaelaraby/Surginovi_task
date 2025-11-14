@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 project(Surginovi
@@ -23,7 +24,7 @@ set(CMAKE_AUTORCC ON)
 find_package(fmt CONFIG REQUIRED)
 find_package(VTK REQUIRED)
 find_package(dicom CONFIG REQUIRED)
-find_package(Qt5 REQUIRED COMPONENTS Core Widgets Gui PrintSupport)
+find_package(Qt5 REQUIRED COMPONENTS Core Widgets Gui PrintSupport Concurrent)
 
 # Find ITK with required modules
 find_package(ITK REQUIRED COMPONENTS
@@ -100,6 +101,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt5::Widgets
     Qt5::Gui
     Qt5::PrintSupport
+    Qt5::Concurrent
 )
 
 # VTK module initialization (required for VTK 9.x)

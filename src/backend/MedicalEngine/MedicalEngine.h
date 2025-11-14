@@ -1,4 +1,4 @@
-// MedicalEngine.h
+// MedicalEngine.h - Updated with 3D data access
 #ifndef MEDICAL_ENGINE_H
 #define MEDICAL_ENGINE_H
 
@@ -9,10 +9,6 @@
 #include "../core/Visualizer/Visualizer.h"
 #include <memory>
 
-/**
- * @brief Concrete implementation of medical imaging backend
- * Only depends on ITK/VTK libraries
- */
 class MedicalEngine : public IBackend {
 public:
     MedicalEngine();
@@ -25,11 +21,15 @@ public:
     ImageMetrics getImageMetrics() const override;
     VolumeData getVolumeData() const override;
     bool isDataLoaded() const override;
+    
+    // 3D Rendering data access
+    ImageType::Pointer getImage() const override { return m_image; }
+    MaskType::Pointer getLungMask() const override { return m_lungMask; }
 
 private:
     std::unique_ptr<DicomProcessor> m_processor;
-    DicomProcessor::ImageType::Pointer m_image;
-    ImageAnalyzer::MaskType::Pointer m_lungMask;
+    ImageType::Pointer m_image;
+    MaskType::Pointer m_lungMask;
     
     bool m_dataLoaded;
     PatientInfo m_patientInfo;

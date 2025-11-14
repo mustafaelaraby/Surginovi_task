@@ -1,4 +1,4 @@
-// App.h
+// App.h - Updated with 3D data access
 #ifndef APP_H
 #define APP_H
 
@@ -6,11 +6,6 @@
 #include <memory>
 #include <string>
 
-/**
- * @brief Bridge class between backend and frontend
- * This class orchestrates the application flow and provides a clean interface
- * for the frontend to communicate with the backend
- */
 class App {
 public:
     App(std::unique_ptr<IBackend> backend);
@@ -33,6 +28,10 @@ public:
     std::string getSagittalImagePath() const;
     std::string get3DImagePath() const;
     std::string getOutputDirectory() const;
+    
+    // 3D Rendering data access
+    IBackend::ImageType::Pointer getImage() const { return m_backend->getImage(); }
+    IBackend::MaskType::Pointer getLungMask() const { return m_backend->getLungMask(); }
 
 private:
     std::unique_ptr<IBackend> m_backend;

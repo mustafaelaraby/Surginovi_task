@@ -1,5 +1,7 @@
 # Build directories and artifacts
 *build*
+*input*
+*output*
 out/
 *bin*
 obj/

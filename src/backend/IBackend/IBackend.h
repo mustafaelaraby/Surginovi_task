@@ -1,3 +1,4 @@
+// IBackend.h - Fixed with proper ITK includes
 #ifndef IBACKEND_H
 #define IBACKEND_H
 
@@ -5,12 +6,15 @@
 #include <map>
 #include <memory>
 
-/**
- * @brief Pure interface for backend operations
- * This allows the backend to be completely independent of any frontend framework
- */
+// Proper ITK includes instead of forward declarations
+#include <itkImage.h>
+#include <itkSmartPointer.h>
+
 class IBackend {
 public:
+    using ImageType = itk::Image<short, 3>;
+    using MaskType = itk::Image<unsigned char, 3>;
+
     struct PatientInfo {
         std::string patientID;
         std::string patientName;
@@ -58,6 +62,10 @@ public:
     virtual ImageMetrics getImageMetrics() const = 0;
     virtual VolumeData getVolumeData() const = 0;
     virtual bool isDataLoaded() const = 0;
+    
+    // 3D Rendering data access
+    virtual ImageType::Pointer getImage() const = 0;
+    virtual MaskType::Pointer getLungMask() const = 0;
 };
 
 #endif // IBACKEND_H
