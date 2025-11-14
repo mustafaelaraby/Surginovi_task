@@ -14,3 +14,23 @@ Professional chest CT analysis using **ITK + VTK**.
 ```bash
 cmake --preset default
 cmake --build build/msvc-debug
+```
+
+## For Release Build
+
+```bash
+cmake --preset default
+cmake --build build/msvc-release
+```
+
+
+## generate Docs
+
+```bash
+cmake --build build/msvc-debug --target document
+```
+
+### Or
+```bash
+cmake --build build/msvc-release --target document
+```

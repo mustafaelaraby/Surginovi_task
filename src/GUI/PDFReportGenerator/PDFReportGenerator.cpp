@@ -1,4 +1,4 @@
-// PDFReportGenerator.cpp - FIXED: Proper image embedding in PDF
+// PDFReportGenerator.cpp
 #include "PDFReportGenerator.h"
 #include <QFile>
 #include <QTextStream>

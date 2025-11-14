@@ -1,4 +1,4 @@
-// Render3DTab.cpp - Native window with full mouse/wheel event handling
+// Render3DTab.cpp 
 #include "Render3DTab.h"
 
 #include <QVBoxLayout>

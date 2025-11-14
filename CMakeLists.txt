@@ -114,3 +114,47 @@ vtk_module_autoinit(
 install(TARGETS ${PROJECT_NAME}
     RUNTIME DESTINATION bin
 )
+# ==============================
+# Documentation (Doxygen) target
+# ==============================
+find_package(Doxygen OPTIONAL_COMPONENTS dot)
+
+if(DOXYGEN_FOUND)
+    set(DOXYGEN_IN  ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile)
+    set(DOXYGEN_OUT ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile)
+    set(DOCS_OUTPUT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/docs)
+
+    # Create output directory
+    file(MAKE_DIRECTORY ${DOCS_OUTPUT_DIR})
+
+    # Copy and substitute @VAR@ (NOT ${VAR})
+    configure_file(${DOXYGEN_IN} ${DOXYGEN_OUT} @ONLY)
+
+    add_custom_target(document
+        COMMAND ${DOXYGEN_EXECUTABLE} ${DOXYGEN_OUT}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+        DEPENDS ${DOXYGEN_OUT}
+        COMMENT "Generating HTML documentation → ${DOCS_OUTPUT_DIR}/html"
+        VERBATIM
+    )
+
+    set_directory_properties(PROPERTIES ADDITIONAL_MAKE_CLEAN_FILES ${DOCS_OUTPUT_DIR})
+
+    if(WIN32)
+        add_custom_command(TARGET document POST_BUILD
+            COMMAND cmd /c start "" "${DOCS_OUTPUT_DIR}/html/index.html"
+        )
+    elseif(APPLE)
+        add_custom_command(TARGET document POST_BUILD
+            COMMAND open "${DOCS_OUTPUT_DIR}/html/index.html"
+        )
+    else()
+        add_custom_command(TARGET document POST_BUILD
+            COMMAND xdg-open "${DOCS_OUTPUT_DIR}/html/index.html" || echo "Browser not opened"
+        )
+    endif()
+
+    message(STATUS "Doxygen target 'document' ready")
+else()
+    message(WARNING "Doxygen not found")
+endif()

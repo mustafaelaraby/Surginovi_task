@@ -1,39 +1,30 @@
+/**
+ * @file   src/GUI/VTKWidget/VTKWidget.h
+ * @brief  Thin wrapper that forwards Qt mouse/wheel events to VTK.
+ * @author Mustafa Elaraby
+ * @date   2025-11-12
+ */
+
 #ifndef VTKWIDGET_H
 #define VTKWIDGET_H
 
-
 #include <QWidget>
-#include <QPushButton>
-#include <QSlider>
-#include <QLabel>
-#include <QComboBox>
-#include <QTimer>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QGroupBox>
-#include <QFileDialog>
-#include <QMessageBox>
-#include <QApplication>
-#include <QMouseEvent>
-#include <QWheelEvent>
-
-
-
-#include "../../App/App.h"
-#include <memory>
-
-// VTK includes
-#include <vtkSmartPointer.h>
-#include <vtkRenderer.h>
-#include <vtkRenderWindow.h>
 #include <vtkRenderWindowInteractor.h>
-#include <vtkInteractorStyleTrackballCamera.h>
-#include <vtkActor.h>
+#include <QMouseEvent>   // ← MISSING
+#include <QWheelEvent>    // ← MISSING
 
+/**
+ * @class VTKWidget
+ * @brief Native Qt widget that owns a VTK `RenderWindow` via WinId.
+ *
+ * All mouse and wheel events are translated into VTK command events.
+ */
 class VTKWidget : public QWidget {
     Q_OBJECT
 public:
     explicit VTKWidget(QWidget* parent = nullptr);
+
+    /** @brief Attach a VTK interactor after the native window is created. */
     void setInteractor(vtkRenderWindowInteractor* interactor);
 
 protected:
@@ -45,9 +36,7 @@ protected:
     void leaveEvent(QEvent* event) override;
 
 private:
-    vtkRenderWindowInteractor* m_interactor;
+    vtkRenderWindowInteractor* m_interactor = nullptr;
 };
-
-
 
 #endif // VTKWIDGET_H

@@ -1,4 +1,10 @@
-// MedicalEngine.h - Updated with 3D data access
+/**
+ * @file   src/backend/MedicalEngine/MedicalEngine.h
+ * @brief  Concrete IBackend implementation – orchestrates the whole pipeline.
+ * @author Mustafa Elaraby
+ * @date   2025-11-12
+ */
+
 #ifndef MEDICAL_ENGINE_H
 #define MEDICAL_ENGINE_H
 
@@ -9,6 +15,12 @@
 #include "../core/Visualizer/Visualizer.h"
 #include <memory>
 
+/**
+ * @class MedicalEngine
+ * @brief The only concrete backend used by the application.
+ *
+ * It composes the four core modules and caches results for fast GUI access.
+ */
 class MedicalEngine : public IBackend {
 public:
     MedicalEngine();
@@ -16,25 +28,25 @@ public:
 
     bool loadDicomSeries(const std::string& dicomDirectory) override;
     ProcessingResult processAndGenerateOutputs(const std::string& outputDirectory) override;
-    
-    PatientInfo getPatientInfo() const override;
-    ImageMetrics getImageMetrics() const override;
-    VolumeData getVolumeData() const override;
-    bool isDataLoaded() const override;
-    
-    // 3D Rendering data access
-    ImageType::Pointer getImage() const override { return m_image; }
-    MaskType::Pointer getLungMask() const override { return m_lungMask; }
+
+    PatientInfo   getPatientInfo()   const override;
+    ImageMetrics  getImageMetrics()  const override;
+    VolumeData    getVolumeData()    const override;
+    bool          isDataLoaded()     const override;
+
+    ImageType::Pointer getImage()    const override { return m_image; }
+    MaskType::Pointer  getLungMask() const override { return m_lungMask; }
 
 private:
     std::unique_ptr<DicomProcessor> m_processor;
     ImageType::Pointer m_image;
-    MaskType::Pointer m_lungMask;
-    
-    bool m_dataLoaded;
-    PatientInfo m_patientInfo;
+    MaskType::Pointer  m_lungMask;
+
+    bool m_dataLoaded = false;
+
+    PatientInfo  m_patientInfo;
     ImageMetrics m_imageMetrics;
-    VolumeData m_volumeData;
+    VolumeData   m_volumeData;
 
     void extractPatientInfo();
     void performImageAnalysis();

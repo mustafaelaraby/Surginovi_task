@@ -1,5 +1,4 @@
 // src/GUI/InputTab/InputTab.cpp
-// FULLY FIXED & FINAL VERSION – NO AUTOMOC ERRORS, NO FREEZING
 
 #include "InputTab.h"
 #include <QVBoxLayout>

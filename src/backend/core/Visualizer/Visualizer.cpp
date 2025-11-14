@@ -1,5 +1,5 @@
 // src/backend/core/Visualizer/Visualizer.cpp
-// FINAL VERSION — NO ERRORS, PERFECT OUTPUT
+
 
 #include "Visualizer.h"
 #include <itkExtractImageFilter.h>
@@ -36,7 +36,7 @@ void Visualizer::saveAxialView(const std::string& filename)    { saveMiddleSlice
 void Visualizer::saveCoronalView(const std::string& filename)  { saveMiddleSlice(filename, 1); }  // Y
 void Visualizer::saveSagittalView(const std::string& filename) { saveMiddleSlice(filename, 0); }  // X
 
-// ROBUST MIDDLE SLICE EXTRACTION — FIXES "region outside" ERROR
+// ROBUST MIDDLE SLICE EXTRACTION 
 void Visualizer::saveMiddleSlice(const std::string& filename, int fixedDimension) {
     const ImageType::RegionType& largestRegion = m_image->GetLargestPossibleRegion();
     const ImageType::SizeType& size = largestRegion.GetSize();
@@ -49,7 +49,7 @@ void Visualizer::saveMiddleSlice(const std::string& filename, int fixedDimension
     extractionIndex[fixedDimension] = middleIndex;
 
     ImageType::SizeType extractionSize = size;
-    extractionSize[fixedDimension] = 0;  // Collapse this dimension
+    extractionSize[fixedDimension] = 0;  
 
     ImageType::RegionType extractionRegion;
     extractionRegion.SetIndex(extractionIndex);
@@ -59,8 +59,7 @@ void Visualizer::saveMiddleSlice(const std::string& filename, int fixedDimension
     auto extractor = ExtractFilter::New();
     extractor->SetExtractionRegion(extractionRegion);
     extractor->SetInput(m_image);
-    extractor->SetDirectionCollapseToSubmatrix();  // CORRECT: preserves physical space
-    // NOT SetDirectionCollapseToIdentity() — that breaks origin!
+    extractor->SetDirectionCollapseToSubmatrix();  
 
     try {
         extractor->Update();
