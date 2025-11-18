@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "fmt",
+    "itk",
+    "vtk",
+    "vtk-dicom",
+    "qt5"
+  ]
+}

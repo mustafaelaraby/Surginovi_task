@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "configurePresets": [
+    {
+      "name": "default",
+      "inherits": "msvc-debug",
+      "environment": {
+        "VCPKG_ROOT": "D:\\Env\\vcpkg"
+      }
+    }
+  ]
+}
